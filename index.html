@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Portfolio | Trader & Community Leader</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* Center container */
+        .profile-container {
+        text-align: center;
+        margin-top: 50px;
+        font-family: Arial, sans-serif;
+        }
+
+        /* Style the profile picture */
+        .profile-pic {
+        margin-top: 100px;
+        width: 150px;        /* Size of the picture */
+        height: 150px;       /* Make it square */
+        object-fit: cover;   /* Crop image if it doesn’t fit */
+        border-radius: 50%;  /* Makes it circular */
+        border: 3px solid #4CAF50; /* Add a border */
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Subtle shadow */
+        }
+
+
+        :root {
+            --primary: #00d4ff;
+            --secondary: #7928ca;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f8f9fa;
+            --gray: #2d2d2d;
+        }
+
+        body {
+            background-color: var(--darker);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+    }
+
+   
+    /* Notification Bar */
+    .notification {
+    position: fixed;
+    top: -80px; /* start hidden above screen */
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    transition: top 0.5s ease, opacity 0.5s ease;
+    opacity: 0;
+    z-index: 2000;
+    }
+
+    .notification.show {
+    top: 20px; /* slides down into view */
+    opacity: 1;
+    }
+
+    .notification.success {
+    background: linear-gradient(90deg, #00c853, #009624);
+    }
+
+    .notification.error {
+    background: linear-gradient(90deg, #ff1744, #d50000);
+    }
+    
+
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 10, 10, 0.9);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        /* Hamburger Menu */
+        .hamburger-menu {
+            position: relative;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger {
+            width: 30px;
+            height: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: var(--light);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background-color: var(--dark);
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hamburger-menu:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .hamburger-menu:hover .hamburger span:nth-child(1) {
+            transform: translateY(8.5px) rotate(45deg);
+        }
+
+        .hamburger-menu:hover .hamburger span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-menu:hover .hamburger span:nth-child(3) {
+            transform: translateY(-8.5px) rotate(-45deg);
+        }
+
+        .dropdown ul {
+            list-style: none;
+            padding: 15px 0;
+        }
+
+        .dropdown ul li {
+            padding: 12px 25px;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown ul li:hover {
+            background-color: rgba(121, 40, 202, 0.2);
+        }
+
+        .dropdown ul li a {
+            color: var(--light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .dropdown ul li a i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .tag {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ccc;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            background-color: var(--dark);
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #aaa;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--darker);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title p {
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .about-image {
+            flex: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: var(--darker);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--darker);
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: var(--primary);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+
+        .service-card p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        /* AMA Section */
+        .ama {
+            padding: 100px 0;
+            background-color: var(--darker);
+        }
+
+        .ama-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .ama-text {
+            flex: 1;
+        }
+
+        .ama-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .ama-text p {
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .ama-list {
+            flex: 1;
+        }
+
+        .ama-item {
+            background-color: var(--dark);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .ama-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .ama-item p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--dark);
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .contact-info p {
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .contact-detail i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--darker);
+            border-radius: 50%;
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--darker);
+            border: 1px solid var(--gray);
+            border-radius: 5px;
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--darker);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--gray);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content, .about-content, .ama-container, .contact-container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat-item {
+                min-width: 150px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .multi-color-name span {
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-align: center;
+        }
+
+    .multi-color-name .f { color: #00d4ff; }   /* Light Blue */
+    .multi-color-name .o { color: #7928ca; }   /* Purple */
+    .multi-color-name .r { color: #ff1744; }   /* Red */
+    .multi-color-name .t { color: #00c853; }   /* Green */
+    .multi-color-name .i { color: #ff9800; }   /* Orange */
+    .multi-color-name .z { color: #009688; }   /* Teal */
+    .multi-color-name .o2 { color: #ffd600; }  /* Yellow */
+
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-coins"></i>
+                    <span>CRYPTO_PORTFOLIO</span>
+                </div>
+                
+                <div class="hamburger-menu">
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="dropdown">
+                        <ul>
+                            <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                            <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
+                            <li><a href="#services"><i class="fas fa-cogs"></i> Services</a></li>
+                            <li><a href="#ama"><i class="fas fa-microphone"></i> AMA History</a></li>
+                            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                            <li><a href="https://t.me/costimz"><i class="fab fa-telegram"></i> Telegram</a></li>
+                            <li><a href="https://x.com/0xfortizo"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <!-- Replace "profile.jpg" with your image file path -->
+        <img src="https://i.postimg.cc/9fpKrTNL/fortizo.jpg" alt="My Profile Picture" class="profile-pic">
+            <h2 class="multi-color-name">
+                <span class="f">F</span>
+                <span class="o">O</span>
+                <span class="r">R</span>
+                <span class="t">T</span>
+                <span class="i">I</span>
+                <span class="z">Z</span>
+                <span class="o2">O</span>
+            </h2>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="tag">CRYPTO TRADER & COMMUNITY LEADER</span>
+                    <h1>Building The Future Of Crypto Communities</h1>
+                    <p>With over 5 years of experience in cryptocurrency trading, community building, and hosting impactful AMAs, I help projects grow and communities thrive in the ever-evolving blockchain space.</p>
+                    <a href="#contact" class="btn">Get In Touch</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://i.postimg.cc/4NxBX69z/crypto-trade.jpg" alt="Crypto Trader">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">AMAs Hosted</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Community Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">$2.5M+</div>
+                    <div class="stat-label">Portfolio Value</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+                <p>Learn more about my journey in the crypto space and my expertise</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Crypto Enthusiast & Community Builder</h3>
+                    <p>My journey in the cryptocurrency space began in 2017 when I discovered Bitcoin and immediately recognized the transformative potential of blockchain technology. Since then, I've dedicated myself to understanding market dynamics, technical analysis, and community psychology.</p>
+                    <p>As a community leader, I've built and managed several successful crypto communities with thousands of active members. My approach focuses on education, transparency, and creating value for all participants.</p>
+                    <p>I've hosted over 150 AMAs with project founders, developers, and industry experts, providing valuable insights to community members and helping projects establish credibility and trust.</p>
+                    <a href="https://x.com/0xfortizo" class="btn">Connect With Me</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="About Crypto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Services</h2>
+                <p>How I can help you succeed in the crypto space</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Crypto Trading</h3>
+                    <p>Professional trading strategies with focus on risk management, technical analysis, and market timing to maximize returns in volatile markets.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Building</h3>
+                    <p>Creating and nurturing engaged crypto communities through strategic content, moderation, and community-driven initiatives.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3>AMA Hosting</h3>
+                    <p>Professional AMA hosting services that drive engagement, build trust, and provide valuable insights for both projects and community members.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AMA Section -->
+    <section class="ama" id="ama">
+        <div class="container">
+            <div class="section-title">
+                <h2>AMA History</h2>
+                <p>Recent AMA sessions I've hosted with prominent projects</p>
+            </div>
+            <div class="ama-container">
+                <div class="ama-text">
+                    <h3>Impactful Conversations in Crypto</h3>
+                    <p>I've had the privilege of hosting AMAs with some of the most innovative projects in the blockchain space. These sessions provide invaluable insights directly from project founders and core team members.</p>
+                    <p>My AMA approach focuses on asking the tough questions that community members want answered, while maintaining a professional and engaging atmosphere that benefits both the project and attendees.</p>
+                    <a href="#contact" class="btn">Book an AMA</a>
+                </div>
+                <div class="ama-list">
+                    <div class="ama-item">
+                        <h4>DeFi Protocol X - October 2023</h4>
+                        <p>Discussed their innovative yield farming strategies and upcoming governance token launch with the project CEO and CTO.</p>
+                    </div>
+                    <div class="ama-item">
+                        <h4>NFT Marketplace Y - September 2023</h4>
+                        <p>Explored their unique approach to creator royalties and cross-chain compatibility with the founding team.</p>
+                    </div>
+                    <div class="ama-item">
+                        <h4>Layer 2 Solution Z - August 2023</h4>
+                        <p>Deep dive into their scaling technology and roadmap with the lead developer and head of business development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+     <section class="contact" id="contact"></section>
+    <div class="container">
+    <h1>Contact Me</h1>
+    <form id="contactForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="telegram">Telegram Username</label>
+        <input type="text" id="telegram" placeholder="@username">
+      </div>
+
+      <div class="form-group">
+        <label for="twitter">Twitter Username</label>
+        <input type="text" id="twitter" placeholder="@username">
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <select id="subject" required>
+          <option value="">Select a subject</option>
+          <option value="trading">Trading Consultation</option>
+          <option value="ama">AMA Hosting</option>
+          <option value="community">Community Building</option>
+          <option value="partnership">Partnership Opportunity</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" placeholder="Tell me about your project or inquiry..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </div>
+  </section>
+
+  <!-- Notification -->
+  <div id="notification" class="notification">
+    <span id="notificationText">Message sent successfully!</span>
+  </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-coins"></i> CRYPTO_PORTFOLIO
+                </div>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#ama">AMA History</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2023 Crypto Portfolio. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    const contactForm = document.getElementById('contactForm');
+    const notification = document.getElementById('notification');
+    const notificationText = document.getElementById('notificationText');
+
+    // Load existing data
+    let formData = JSON.parse(localStorage.getItem('contactFormData')) || [];
+
+    // Show notification
+    function showNotification(message, type = 'success') {
+      notificationText.textContent = message;
+      notification.className = `notification ${type}`;
+      notification.classList.add('show');
+
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 4000);
+    }
+
+    // Handle form submission
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formValues = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        telegram: document.getElementById('telegram').value,
+        twitter: document.getElementById('twitter').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value,
+        date: new Date().toISOString()
+      };
+
+      // Save new data
+      formData.unshift(formValues);
+      localStorage.setItem('contactFormData', JSON.stringify(formData));
+
+      showNotification('Message sent successfully! We will get back to you soon.', 'success');
+
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
